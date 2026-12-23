@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7DpfQSSiPm+QxT1Ov75k4apUSWa7/Ue5ZSNMY1RoXww='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qibla compass</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15110e;--panel:#1e1915;--line:#3b3127;--text:#f4ede1;--muted:#b7a78e;--accent:#d4ae63;--on:#1a1200;--lift:35%;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#faf6ef;--panel:#fff;--line:#e3d6c1;--text:#2b2318;--muted:#73634b;--accent:#8f6b29;--on:#fff;--lift:0%;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 Lora,Georgia,serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:820px;margin:auto;padding:16px 14px 48px}
+a{color:var(--accent)} h1{color:var(--accent);font-size:1.5rem;margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{min-height:44px;font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:8px 12px;max-width:100%}
+button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+select{flex:1;min-width:min(200px,100%)}
+.ar{font-family:'Amiri Quran','Amiri',serif;direction:rtl;font-size:1.9rem;line-height:2.5}
+.page,article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
+.page{text-align:justify;text-align-last:center}
+.num{color:var(--accent);font-size:1.1rem;white-space:nowrap}
+.who{display:block;color:var(--accent);font-size:.8rem;margin-top:10px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px} summary{cursor:pointer;color:var(--accent);min-height:32px}
+.taf{white-space:pre-wrap;overflow-wrap:anywhere}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.h,.s,.l{--c:#999}.n{--c:#537fff}.p{--c:#4050ff}.m{--c:#000ebc}.o{--c:#2144c1}.q{--c:#dd0008}.c{--c:#d500b7}.f{--c:#9400a8}.w{--c:#58b800}.i{--c:#1a9fd8}.a{--c:#169777}.u{--c:#169200}.d,.b{--c:#888}.g{--c:#f07000}
+.t{color:color-mix(in srgb,var(--c),#fff var(--lift))}
+.plain .t{color:inherit}
+
+/* Hover effect (mouse and trackpad only) */
+@media (hover:hover){
+  button,.feature-btn,.dl-btn,.card,.azaan-card,.pt-item,article{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+  button:not(:disabled):hover,.feature-btn:hover,.dl-btn:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.22); border-color:var(--accent);}
+  .card:hover,.azaan-card:hover,.pt-item:hover,article:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.24); border-color:var(--accent);}
+}
+.card,.azaan-card,.pt-item{animation-fill-mode:backwards;}
+@media (prefers-reduced-motion:reduce){ button:hover,.feature-btn:hover,.dl-btn:hover,.card:hover,.azaan-card:hover,.pt-item:hover,article:hover{transform:none !important;} }
+</style>
+</head>
+<body>
+<main style="text-align:center">
+<a href="index.html">Back to lessons</a>
+<h1>Qibla compass</h1>
+<button id="start" type="button">Find the Qibla</button>
+<p id="status" role="status"></p>
+<svg viewBox="0 0 200 200" style="width:min(320px,85vw,60vh)" role="img" aria-label="Compass dial with Qibla direction">
+<path d="M100 2l-7 12h14z" fill="currentColor"/>
+<g id="dial" style="transform-origin:100px 100px">
+<circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="2"/>
+<g fill="currentColor" font-size="14" text-anchor="middle"><text x="100" y="34">N</text><text x="172" y="105">E</text><text x="100" y="176">S</text><text x="28" y="105">W</text></g>
+<g id="needle" style="display:none"><path d="M100 100V44" stroke="var(--accent)" stroke-width="6"/><text x="100" y="42" font-size="24" text-anchor="middle">🕋</text></g>
+</g>
+</svg>
+<p id="deg"></p>
+<p id="note">Keep away from metal and magnets. Move the phone in a figure eight if the direction seems wrong.</p>
+</main>
+<script src="wmm.js"></script>
+<script>
+const $=id=>document.getElementById(id), R=Math.PI/180;
+let qibla=null, dec=0, on=false;
+function bearing(lat,lon){
+  const d=(39.8262-lon)*R, a=lat*R, k=21.4225*R;
+  return (Math.atan2(Math.sin(d),Math.cos(a)*Math.tan(k)-Math.sin(a)*Math.cos(d))/R+360)%360;
+}
+function turn(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==='number') h=e.webkitCompassHeading;
+  else if(e.absolute&&e.alpha!==null) h=360-e.alpha;
+  if(h===null||qibla===null)return;
+  h=(h+((screen.orientation&&screen.orientation.angle)||0)+dec+360)%360;
+  const diff=((qibla-h+540)%360)-180;
+  $('dial').style.transform=`rotate(${-h}deg)`;
+  $('status').textContent=Math.abs(diff)<5?'You are facing the Qibla.':`Turn ${diff>0?'right':'left'} ${Math.round(Math.abs(diff))}°`;
+}
+$('start').onclick=async()=>{
+  if(!on){
+    on=true;
+    try{
+      if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted') $('note').textContent='Motion access was denied, so the compass cannot turn.';
+    }catch(e){}
+    addEventListener('deviceorientationabsolute',turn);
+    addEventListener('deviceorientation',turn);
+  }
+  if(!navigator.geolocation){$('status').textContent='This browser cannot find your location.';return;}
+  $('status').textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{
+    const {latitude:a,longitude:o}=p.coords;
+    qibla=bearing(a,o);
+    try{dec=declination(a,o)}catch(e){dec=0}
+    $('needle').setAttribute('transform',`rotate(${qibla} 100 100)`);
+    $('needle').style.display='';
+    $('deg').textContent=`Qibla is ${Math.round(qibla)}° clockwise from true north.`;
+    $('status').textContent='Hold your phone flat. If the dial does not turn, this device has no compass.';
+  },()=>{$('status').textContent='Location is needed. Allow location access and try again.';},{timeout:15000});
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

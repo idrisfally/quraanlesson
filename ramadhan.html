@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ilJOYNVu0cokEsLva1QdaIawLFbs195t1SS2gIMeZyQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.alquran.cloud; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramadhan duas</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15110e;--panel:#1e1915;--line:#3b3127;--text:#f4ede1;--muted:#b7a78e;--accent:#d4ae63;--on:#1a1200;--lift:35%;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#faf6ef;--panel:#fff;--line:#e3d6c1;--text:#2b2318;--muted:#73634b;--accent:#8f6b29;--on:#fff;--lift:0%;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 Lora,Georgia,serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:820px;margin:auto;padding:16px 14px 48px}
+a{color:var(--accent)} h1{color:var(--accent);font-size:1.5rem;margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{min-height:44px;font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:8px 12px;max-width:100%}
+button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+select{flex:1;min-width:min(200px,100%)}
+.ar{font-family:'Amiri Quran','Amiri',serif;direction:rtl;font-size:1.9rem;line-height:2.5}
+.page,article{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
+.page{text-align:justify;text-align-last:center}
+.num{color:var(--accent);font-size:1.1rem;white-space:nowrap}
+.who{display:block;color:var(--accent);font-size:.8rem;margin-top:10px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px} summary{cursor:pointer;color:var(--accent);min-height:32px}
+.taf{white-space:pre-wrap;overflow-wrap:anywhere}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.h,.s,.l{--c:#999}.n{--c:#537fff}.p{--c:#4050ff}.m{--c:#000ebc}.o{--c:#2144c1}.q{--c:#dd0008}.c{--c:#d500b7}.f{--c:#9400a8}.w{--c:#58b800}.i{--c:#1a9fd8}.a{--c:#169777}.u{--c:#169200}.d,.b{--c:#888}.g{--c:#f07000}
+.t{color:color-mix(in srgb,var(--c),#fff var(--lift))}
+.plain .t{color:inherit}
+
+/* Hover effect (mouse and trackpad only) */
+@media (hover:hover){
+  button,.feature-btn,.dl-btn,.card,.azaan-card,.pt-item,article{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+  button:not(:disabled):hover,.feature-btn:hover,.dl-btn:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.22); border-color:var(--accent);}
+  .card:hover,.azaan-card:hover,.pt-item:hover,article:hover{transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,.24); border-color:var(--accent);}
+}
+.card,.azaan-card,.pt-item{animation-fill-mode:backwards;}
+@media (prefers-reduced-motion:reduce){ button:hover,.feature-btn:hover,.dl-btn:hover,.card:hover,.azaan-card:hover,.pt-item:hover,article:hover{transform:none !important;} }
+</style>
+</head>
+<body>
+<main>
+<a href="guides.html">Back to guides</a>
+<h1>Ramadhan duas</h1>
+<p>The ten-day duas are widely recited by custom. They are not established in authentic Sunnah as required for those days, and the narration dividing Ramadhan into these three parts is graded weak by many scholars.</p>
+<h2>The three ten days</h2>
+<article><h3>Days 1–10: mercy</h3><div class="ar" lang="ar">رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ</div><p>My Lord, forgive and have mercy, and You are the best of the merciful.</p></article>
+<article><h3>Days 11–20: forgiveness</h3><div class="ar" lang="ar">أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ وَأَتُوبُ إِلَيْهِ</div><p>I seek forgiveness from Allah, my Lord, for every sin, and I turn to Him in repentance.</p></article>
+<article><h3>Days 21–30: safety from the Fire</h3><div class="ar" lang="ar">اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ</div><p>O Allah, save me from the Fire.</p></article>
+<h2>A Quranic dua for each day</h2>
+<p>This is a suggested reading plan. You may recite any dua on any day. Some verses include words around the prayer.</p>
+<div id="days"></div>
+</main>
+<script>
+const REFS='2:127 2:128 2:201 2:250 2:286 3:8 3:16 3:53 3:147 3:193 3:194 7:23 7:126 10:85 14:40 14:41 17:24 17:80 18:10 20:25 20:114 21:87 23:97 23:109 23:118 25:65 25:74 27:19 59:10 66:8'.split(' ');
+REFS.forEach((ref,i)=>{
+  const d=document.createElement('details'), s=document.createElement('summary');
+  s.textContent=`Day ${i+1} · Quran ${ref}`; d.append(s);
+  const ar=document.createElement('div'), en=document.createElement('p');
+  ar.className='ar'; ar.lang='ar'; d.append(ar,en);
+  let done=false;
+  d.ontoggle=async()=>{
+    if(!d.open||done)return;
+    en.textContent='Loading…';
+    try{
+      const r=await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,en.sahih`);
+      if(!r.ok)throw Error(r.status);
+      const j=(await r.json()).data; ar.textContent=j[0].text; en.textContent=j[1].text; done=true;
+    }catch(e){en.textContent='Could not load. Check your connection, then close and reopen this day.';}
+  };
+  document.getElementById('days').append(d);
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

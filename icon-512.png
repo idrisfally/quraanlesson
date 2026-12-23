@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#171310"/>
+  <g fill="none" stroke="#c6a35d" stroke-width="14">
+    <rect x="136" y="136" width="240" height="240"/>
+    <rect x="136" y="136" width="240" height="240" transform="rotate(45 256 256)"/>
+  </g>
+  <text x="256" y="295" text-anchor="middle" fill="#f1eade" font-family="Georgia,serif" font-size="140">ق</text>
+</svg>
